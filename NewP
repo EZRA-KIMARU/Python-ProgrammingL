@@ -1,0 +1,9 @@
+#Python programming
+print("Python Programming")
+print("Welcome to my Web Design")
+
+name = "Ezra"
+profession = "Medical Engineer"
+
+print ("My name is", name)
+print("My profession: ", profession)
