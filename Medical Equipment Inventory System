@@ -1,0 +1,31 @@
+
+equipment = {}
+
+while True:
+    print("\nMEDICAL EQUIPMENT INVENTORY")
+    print("1. Add equipment")
+    print("2. View equipment")
+    print("3. Search equipment")
+    print("4. Exit")
+
+    choice = input("Select option: ")
+
+    if choice == "1":
+        name = input("Equipment name: ")
+        quantity = int(input("Quantity: "))
+        equipment[name] = equipment.get(name, 0) + quantity
+        print("Equipment registered.")
+
+    elif choice == "2":
+        for name, quantity in equipment.items():
+            print(name, ":", quantity)
+
+    elif choice == "3":
+        name = input("Enter equipment name: ")
+        print("Quantity:", equipment.get(name, "Not found"))
+
+    elif choice == "4":
+        break
+
+    else:
+        print("Invalid selection")
