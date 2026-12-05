@@ -1,0 +1,109 @@
+
+# ==================================================
+# SMART MEDICAL ENGINEERING SYSTEM
+# Patient Vital Signs Monitoring
+# Developed using Python
+# ==================================================
+
+from datetime import datetime
+
+def display_header():
+    print("\n" + "=" * 55)
+    print("       SMART MEDICAL ENGINEERING SYSTEM")
+    print("          PATIENT MONITORING MODULE")
+    print("=" * 55)
+
+
+def register_patient():
+
+    print("\n--- PATIENT REGISTRATION ---")
+
+    name = input("Patient Name: ")
+    patient_id = input("Patient ID: ")
+    age = int(input("Patient Age: "))
+
+    return name, patient_id, age
+
+
+def collect_vital_signs():
+
+    print("\n--- ENTER PATIENT VITAL SIGNS ---")
+
+    heart_rate = float(input("Heart Rate (BPM): "))
+    spo2 = float(input("Oxygen Saturation (%): "))
+    temperature = float(input("Temperature (C): "))
+    systolic = int(input("Systolic BP (mmHg): "))
+    diastolic = int(input("Diastolic BP (mmHg): "))
+    respiratory = int(input("Respiratory Rate (/min): "))
+
+    return {
+        "Heart Rate": heart_rate,
+        "SpO2": spo2,
+        "Temperature": temperature,
+        "Systolic BP": systolic,
+        "Diastolic BP": diastolic,
+        "Respiratory Rate": respiratory
+    }
+
+
+def analyse_vitals(vitals):
+
+    print("\n--- MEASUREMENT REVIEW ---")
+
+    if vitals["Heart Rate"] < 60 or vitals["Heart Rate"] > 100:
+        print("Heart Rate: Outside typical adult resting range")
+    else:
+        print("Heart Rate: Within typical adult resting range")
+
+    if vitals["SpO2"] < 95:
+        print("Oxygen Saturation: Below typical reference level")
+    else:
+        print("Oxygen Saturation: At or above typical reference level")
+
+    if vitals["Temperature"] < 36 or vitals["Temperature"] > 38:
+        print("Temperature: Outside the illustrative reference range")
+    else:
+        print("Temperature: Within the illustrative reference range")
+
+    if vitals["Systolic BP"] >= 140 or vitals["Diastolic BP"] >= 90:
+        print("Blood Pressure: Elevated reading - requires clinical review")
+    else:
+        print("Blood Pressure: Below the above review threshold")
+
+
+def generate_report(patient, vitals):
+
+    print("\n" + "=" * 55)
+    print("             PATIENT MONITORING REPORT")
+    print("=" * 55)
+
+    print("Patient Name:", patient[0])
+    print("Patient ID:", patient[1])
+    print("Age:", patient[2])
+    print("Date:", datetime.now().strftime("%d-%m-%Y %H:%M:%S"))
+
+    print("\nVITAL SIGNS")
+
+    for measurement, value in vitals.items():
+        print(measurement, ":", value)
+
+    analyse_vitals(vitals)
+
+    print("\n" + "=" * 55)
+    print("        MONITORING SESSION COMPLETED")
+    print("=" * 55)
+
+
+def main():
+
+    display_header()
+
+    patient = register_patient()
+
+    vitals = collect_vital_signs()
+
+    generate_report(patient, vitals)
+
+
+if __name__ == "__main__":
+    main()
