@@ -1,0 +1,122 @@
+
+from datetime import datetime
+
+class HEMS:
+
+    def __init__(self):
+        self.equipment = []
+        self.maintenance = []
+        self.engineers = []
+
+    def register_equipment(self):
+        print("\n=== EQUIPMENT REGISTRATION ===")
+
+        name = input("Equipment name: ")
+        department = input("Department: ")
+        manufacturer = input("Manufacturer: ")
+
+        asset = {
+            "ID": "MED-" + str(1001 + len(self.equipment)),
+            "Name": name,
+            "Department": department,
+            "Manufacturer": manufacturer,
+            "Status": "Operational"
+        }
+
+        self.equipment.append(asset)
+        print("\nEquipment registered successfully!")
+        print(asset)
+
+    def register_maintenance(self):
+        print("\n=== MAINTENANCE MANAGEMENT ===")
+
+        if not self.equipment:
+            print("Register equipment first.")
+            return
+
+        for item in self.equipment:
+            print(item["ID"], "-", item["Name"])
+
+        asset_id = input("Enter asset ID: ")
+
+        equipment = next(
+            (e for e in self.equipment if e["ID"] == asset_id),
+            None
+        )
+
+        if equipment is None:
+            print("Asset not found.")
+            return
+
+        task = {
+            "Ticket": "WO-" + str(5001 + len(self.maintenance)),
+            "Equipment": equipment["Name"],
+            "Description": input("Maintenance description: "),
+            "Engineer": input("Assigned engineer: "),
+            "Date": datetime.now().strftime("%Y-%m-%d"),
+            "Status": "Pending"
+        }
+
+        self.maintenance.append(task)
+
+        print("\nWork order generated!")
+        print(task)
+
+    def dashboard(self):
+        while True:
+
+            print("\n" + "=" * 55)
+            print(" HOSPITAL ENTERPRISE MANAGEMENT SYSTEM")
+            print("=" * 55)
+
+            print("1. Register Equipment")
+            print("2. View Equipment")
+            print("3. Create Maintenance Order")
+            print("4. View Maintenance Records")
+            print("5. Register Engineer")
+            print("6. View Analytics")
+            print("0. Exit")
+
+            choice = input("\nSelect operation: ")
+
+            if choice == "1":
+                self.register_equipment()
+
+            elif choice == "2":
+                for item in self.equipment:
+                    print(item)
+
+            elif choice == "3":
+                self.register_maintenance()
+
+            elif choice == "4":
+                for task in self.maintenance:
+                    print(task)
+
+            elif choice == "5":
+                name = input("Engineer name: ")
+                specialization = input("Specialization: ")
+
+                self.engineers.append({
+                    "Name": name,
+                    "Specialization": specialization
+                })
+
+                print("Engineer registered!")
+
+            elif choice == "6":
+                print("\nSYSTEM ANALYTICS")
+                print("Equipment:", len(self.equipment))
+                print("Maintenance:", len(self.maintenance))
+                print("Engineers:", len(self.engineers))
+
+            elif choice == "0":
+                print("System terminated.")
+                break
+
+            else:
+                print("Invalid selection.")
+
+if __name__ == "__main__":
+    application = HEMS()
+    application.dashboard()
